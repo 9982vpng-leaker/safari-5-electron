@@ -1,0 +1,78 @@
+:root {
+  --pad: 12px;
+  --row: 28px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: transparent;
+  font-family: 'Lucida Sans Unicode', 'Lucida Grande', 'Segoe UI', sans-serif;
+  font-size: 12px;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+#suggestions {
+  list-style: none;
+  margin: 0 var(--pad);
+  background: #ffffff;
+  border: 1px solid #9a9a9a;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  padding: 4px 0;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+  padding: 0 10px;
+  gap: 8px;
+  color: #1a1a1a;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.suggestion .s-icon {
+  flex: none;
+  width: 16px;
+  text-align: center;
+  color: #8a8a8a;
+}
+
+.suggestion .s-title {
+  flex: none;
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion .s-sub {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #6f6f9a;
+}
+
+.suggestion.is-selected {
+  background: linear-gradient(to bottom, #4a8bf0, #2f6fd8);
+  color: #ffffff;
+}
+
+.suggestion.is-selected .s-icon,
+.suggestion.is-selected .s-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.suggestion:hover:not(.is-selected) {
+  background: #e8eef8;
+}

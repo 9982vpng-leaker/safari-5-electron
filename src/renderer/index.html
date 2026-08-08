@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+    />
+    <title>Safari</title>
+    <link rel="stylesheet" href="css/safari-theme.css" />
+  </head>
+  <body>
+    <div id="chrome">
+      <div id="titlebar">
+        <span id="title">Safari</span>
+        <div id="window-controls">
+          <button id="btn-minimize" type="button" aria-label="Minimize" class="aqua-btn window-btn">&#xFF3F;</button>
+          <button id="btn-maximize" type="button" aria-label="Maximize" class="aqua-btn window-btn">&#x25A1;</button>
+          <button id="btn-close" type="button" aria-label="Close" class="aqua-btn window-btn">&#x2715;</button>
+        </div>
+      </div>
+
+      <div id="toolbar">
+        <div class="toolbar-nav-group">
+          <button id="btn-back" type="button" aria-label="Back" class="aqua-btn nav-btn back-btn">&#x25C0;</button>
+          <button id="btn-forward" type="button" aria-label="Forward" class="aqua-btn nav-btn forward-btn">&#x25B6;</button>
+        </div>
+        
+        <button id="btn-add-bookmark" type="button" aria-label="Add Bookmark" class="aqua-btn icon-btn">&#x271A;</button>
+        
+        <form id="location-form">
+          <div class="capsule-wrapper">
+            <div id="location-progress"></div>
+            <input
+              id="location-bar"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="Address"
+              placeholder="Search or enter website name"
+            />
+            <button id="btn-reload-stop" type="button" aria-label="Reload or Stop" class="capsule-btn">&#x21BB;</button>
+          </div>
+        </form>
+        
+        <form id="search-form">
+          <div class="capsule-wrapper search-capsule-wrapper">
+            <input
+              id="search-bar"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              aria-label="Search"
+              placeholder="Google"
+            />
+          </div>
+        </form>
+      </div>
+
+      <div id="bookmarks-bar">
+        <a href="#" class="bookmark" data-url="https://www.apple.com/">Apple</a>
+        <a href="#" class="bookmark" data-url="https://www.yahoo.com/">Yahoo!</a>
+        <a href="#" class="bookmark" data-url="https://news.ycombinator.com/">News</a>
+        <a href="#" class="bookmark" data-url="https://www.reddit.com/r/popular/">Popular</a>
+      </div>
+
+      <div id="tabbar" role="tablist">
+        <div class="tab" role="tab" data-tab-id="" aria-selected="true">
+          <button class="tab-close" type="button" aria-label="Close tab">&#x2715;</button>
+          <span class="tab-favicon"></span>
+          <span class="tab-title">Apple</span>
+        </div>
+        <div class="tab" role="tab" data-tab-id="" aria-selected="false">
+          <button class="tab-close" type="button" aria-label="Close tab">&#x2715;</button>
+          <span class="tab-favicon"></span>
+          <span class="tab-title">Yahoo!</span>
+        </div>
+        
+        <button id="btn-new-tab" type="button" aria-label="New tab" class="tab-add-btn">&#x2B;</button>
+      </div>
+    </div>
+
+    <script src="js/renderer.js"></script>
+  </body>
+</html>

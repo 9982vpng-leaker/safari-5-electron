@@ -1,0 +1,44 @@
+{
+  "name": "safari-5-electron",
+  "productVersion": "5.1.7",
+  "version": "0.1.0",
+  "description": "Windows Safari 5.1.7 shell recreation running on a modern Chromium engine (Electron).",
+  "main": "src/main/index.js",
+  "author": "",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "dist": "electron-builder",
+    "pack:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "43.3.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.example.safari5",
+    "productName": "Safari",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
