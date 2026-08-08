@@ -143,9 +143,11 @@ img-src 'self' data:;
 
 ## 📖 Documentation
 
-- [Verification Report](./VERIFICATION_REPORT.md) - Technical validation details
-- [Windows Release Notes](./Windows发行版说明.md) - Windows build information
-- [Complete Summary](./完整工作总结.md) - Full development summary
+- [Verification Report](./docs/VERIFICATION_REPORT.md) - Technical validation details
+- [Windows Release Notes](./docs/Windows发行版说明.md) - Windows build information
+- [Complete Summary](./docs/完整工作总结.md) - Full development summary
+- [User Guide](./docs/验证总结.md) - User verification guide
+- [Bookmark Fix Report](./docs/添加书签修复报告.md) - Bookmark feature implementation
 
 ## 🐛 Known Limitations
 
