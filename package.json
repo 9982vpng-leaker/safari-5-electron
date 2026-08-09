@@ -1,7 +1,7 @@
 {
   "name": "safari-5-electron",
   "productVersion": "5.1.7",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Windows Safari 5.1.7 shell recreation running on a modern Chromium engine (Electron).",
   "main": "src/main/index.js",
   "author": "",
@@ -32,7 +32,8 @@
       "package.json"
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
