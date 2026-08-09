@@ -1,7 +1,7 @@
 {
   "name": "safari-5-electron",
   "productVersion": "5.1.7",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Windows Safari 5.1.7 shell recreation running on a modern Chromium engine (Electron).",
   "main": "src/main/index.js",
   "author": "",
@@ -43,11 +43,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": true,
-      "installerLanguages": ["en_US", "zh_CN"],
-      "language": "2052",
-      "warningsAsErrors": false,
       "runAfterFinish": false,
-      "artifactName": "${productName}-Setup-${version}.${ext}"
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "include": "build/installer.nsh",
+      "guid": "a9c5f2e8-1234-5678-9abc-def012345678"
     },
     "mac": {
       "target": "dmg"
