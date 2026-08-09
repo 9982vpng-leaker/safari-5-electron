@@ -1,7 +1,7 @@
 {
   "name": "safari-5-electron",
   "productVersion": "5.1.7",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Windows Safari 5.1.7 shell recreation running on a modern Chromium engine (Electron).",
   "main": "src/main/index.js",
   "author": "",
