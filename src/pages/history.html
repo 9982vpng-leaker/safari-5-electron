@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Safari 5 内置浏览历史页（safari://history）：支持按日期分组展示、关键词检索与按时间范围清除 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History</title>
+  <link rel="stylesheet" href="safari://assets/pages.css">
+</head>
+<body class="page-history">
+  <!-- 顶部拉丝金属工具栏：页面标题、胶囊搜索框及按时间范围清除历史控件 -->
+  <header class="safari-topbar">
+    <div class="safari-topbar-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <polyline points="12 7 12 12 15.5 14"/>
+      </svg>
+      <span>History</span>
+    </div>
+    <div class="safari-topbar-actions">
+      <div class="safari-search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+        </svg>
+        <input type="text" id="history-search" class="safari-search-input" placeholder="Search History" aria-label="Search History">
+        <button type="button" id="history-search-clear" class="safari-search-clear" title="Clear search" aria-label="Clear search">&times;</button>
+      </div>
+      <select id="clear-range" class="safari-select" aria-label="Clear History Time Range">
+        <option value="hour">Last Hour</option>
+        <option value="day">Today</option>
+        <option value="week">Past Week</option>
+        <option value="all">All History</option>
+      </select>
+      <button type="button" id="clear-history-btn" class="aqua-btn aqua-btn-danger">Clear History</button>
+    </div>
+  </header>
+
+  <!-- 无痕浏览提示横幅（非无痕窗口下默认保持隐藏） -->
+  <div id="private-banner" class="private-banner hidden">
+    <span class="private-pill">Private</span>
+    <span>Pages visited in this Private Browsing window are not recorded in History.</span>
+  </div>
+
+  <!-- 历史记录分组列表容器（由 history.js 按 Today / Yesterday / Earlier 渲染） -->
+  <main class="page-shell">
+    <div id="history-container"></div>
+  </main>
+
+  <!-- 引入内置页面公共脚本与历史记录交互脚本 -->
+  <script src="safari://assets/common.js"></script>
+  <script src="safari://assets/history.js"></script>
+</body>
+</html>

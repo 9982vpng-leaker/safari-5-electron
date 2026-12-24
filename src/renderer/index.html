@@ -1,36 +1,87 @@
 <!DOCTYPE html>
+<!--
+  Safari 5 浏览器主外壳页面（Chrome Renderer）
+  负责渲染无边框窗口的顶部浏览器外壳（标题栏、工具栏、书签栏、标签栏、页内查找条）与底部状态栏；
+  中间网页内容区由主进程通过 WebContentsView 叠加定位，其上下留白由 renderer.js 上报 insets 控制。
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- 严格 CSP：禁止内联脚本与内联样式，仅允许加载本地资源及网页 favicon 图片 -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https: http:;"
     />
     <title>Safari</title>
     <link rel="stylesheet" href="css/safari-theme.css" />
   </head>
   <body>
+    <!-- 浏览器顶部外壳容器：其动态高度会通过 ResizeObserver 上报为主进程 top inset -->
     <div id="chrome">
+      <!-- ==================== 1. 标题栏（窗口拖拽区与控制按钮） ==================== -->
       <div id="titlebar">
+        <!-- 无痕浏览模式标识徽标，仅在无痕窗口中移除 is-hidden 显示 -->
+        <div id="private-badge" class="private-badge is-hidden" title="Private Browsing">
+          <svg class="icon" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M7 1.2L2 3.3v3.4c0 3.1 2.1 5.6 5 6.3 2.9-.7 5-3.2 5-6.3V3.3L7 1.2zm0 2.1c1.3 0 2.3 1 2.3 2.2S8.3 7.7 7 7.7 4.7 6.7 4.7 5.5 5.7 3.3 7 3.3zm0 7.7c-1.4-.4-2.5-1.3-3.1-2.5.8-.5 1.9-.8 3.1-.8s2.3.3 3.1.8c-.6 1.2-1.7 2.1-3.1 2.5z" />
+          </svg>
+          <span>Private</span>
+        </div>
+
+        <!-- 当前活动标签页标题 -->
         <span id="title">Safari</span>
+
+        <!-- Windows 风格自定义最小化 / 最大化还原 / 关闭按钮 -->
         <div id="window-controls">
-          <button id="btn-minimize" type="button" aria-label="Minimize" class="aqua-btn window-btn">&#xFF3F;</button>
-          <button id="btn-maximize" type="button" aria-label="Maximize" class="aqua-btn window-btn">&#x25A1;</button>
-          <button id="btn-close" type="button" aria-label="Close" class="aqua-btn window-btn">&#x2715;</button>
+          <button id="btn-minimize" type="button" aria-label="Minimize" title="Minimize" class="aqua-btn window-btn">
+            <svg class="icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <rect x="2" y="8" width="8" height="1.6" rx="0.5" fill="currentColor" />
+            </svg>
+          </button>
+          <button id="btn-maximize" type="button" aria-label="Maximize" title="Maximize" class="aqua-btn window-btn">
+            <svg class="icon icon-maximize" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M2 2.2h8v7.6H2V2.2zm1.2 2v4.4h5.6V4.2H3.2z" />
+            </svg>
+            <svg class="icon icon-restore" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M3.8 1.8h6.4v6.4H8.8V3.4H3.8V1.8zM1.8 3.8h6.4v6.4H1.8V3.8zm1.2 1.8V9h4V5.6H3z" />
+            </svg>
+          </button>
+          <button id="btn-close" type="button" aria-label="Close" title="Close" class="aqua-btn window-btn window-btn-close">
+            <svg class="icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 3l6 6M9 3L3 9" />
+            </svg>
+          </button>
         </div>
       </div>
 
+      <!-- ==================== 2. 主工具栏（导航、地址栏、搜索框与菜单） ==================== -->
       <div id="toolbar">
+        <!-- 前进/后退组合按钮（支持单击导航、长按或右键呼出历史菜单） -->
         <div class="toolbar-nav-group">
-          <button id="btn-back" type="button" aria-label="Back" class="aqua-btn nav-btn back-btn">&#x25C0;</button>
-          <button id="btn-forward" type="button" aria-label="Forward" class="aqua-btn nav-btn forward-btn">&#x25B6;</button>
+          <button id="btn-back" type="button" aria-label="Back" title="Back (Right-click or hold for history)" class="aqua-btn nav-btn back-btn" disabled>
+            <svg class="icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8.4 1.8L2.8 6l5.6 4.2V1.8z" />
+            </svg>
+          </button>
+          <button id="btn-forward" type="button" aria-label="Forward" title="Forward (Right-click or hold for history)" class="aqua-btn nav-btn forward-btn" disabled>
+            <svg class="icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M3.6 1.8L9.2 6l-5.6 4.2V1.8z" />
+            </svg>
+          </button>
         </div>
-        
-        <button id="btn-add-bookmark" type="button" aria-label="Add Bookmark" class="aqua-btn icon-btn">&#x271A;</button>
-        
+
+        <!-- 一键收藏当前页按钮 -->
+        <button id="btn-add-bookmark" type="button" aria-label="Add Bookmark" title="Add Bookmark (Ctrl+D)" class="aqua-btn icon-btn">
+          <svg class="icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M5.2 2h1.6v3.2H10v1.6H6.8V10H5.2V6.8H2V5.2h3.2V2z" />
+          </svg>
+        </button>
+
+        <!-- 地址栏表单：内嵌背景式加载进度条、安全状态/站点图标、输入框与刷新/停止切换按钮 -->
         <form id="location-form">
-          <div class="capsule-wrapper">
+          <div id="location-capsule" class="capsule-wrapper">
             <div id="location-progress"></div>
+            <span id="location-icon" class="location-icon" title="Address"></span>
             <input
               id="location-bar"
               type="text"
@@ -39,12 +90,28 @@
               aria-label="Address"
               placeholder="Search or enter website name"
             />
-            <button id="btn-reload-stop" type="button" aria-label="Reload or Stop" class="capsule-btn">&#x21BB;</button>
+            <button id="btn-reload-stop" type="button" aria-label="Reload" title="Reload (Ctrl+R)" class="capsule-btn">
+              <svg class="icon icon-reload" viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.8 4.4A4.6 4.6 0 1 0 11.4 8" />
+                <path fill="currentColor" d="M11.8 1.9v3.6H8.2l3.6-3.6z" />
+              </svg>
+              <svg class="icon icon-stop" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true" focusable="false">
+                <path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3.5 3.5l7 7M10.5 3.5l-7 7" />
+              </svg>
+            </button>
           </div>
         </form>
-        
+
+        <!-- 独立搜索框（Safari 5 经典双栏设计）：含搜索引擎选择菜单、输入框与清空按钮 -->
         <form id="search-form">
-          <div class="capsule-wrapper search-capsule-wrapper">
+          <div id="search-capsule" class="capsule-wrapper search-capsule-wrapper">
+            <button id="btn-search-engine" type="button" aria-label="Select Search Engine" title="Select Search Engine" class="search-engine-btn">
+              <svg class="icon" viewBox="0 0 20 14" width="19" height="13" aria-hidden="true" focusable="false">
+                <circle cx="6.2" cy="6.2" r="3.9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9.2 9.2l2.6 2.6" />
+                <path fill="currentColor" d="M13.6 5.4h5L16.1 8.6z" />
+              </svg>
+            </button>
             <input
               id="search-bar"
               type="text"
@@ -53,31 +120,107 @@
               aria-label="Search"
               placeholder="Google"
             />
+            <button id="btn-search-clear" type="button" aria-label="Clear Search" title="Clear Search" class="capsule-btn search-clear-btn is-hidden">
+              <svg class="icon" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true" focusable="false">
+                <circle cx="7" cy="7" r="5.5" fill="currentColor" opacity="0.25" />
+                <path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4" />
+              </svg>
+            </button>
           </div>
         </form>
+
+        <!-- 页面操作菜单（文档图标）与全局设置菜单（齿轮图标） -->
+        <div class="toolbar-menu-group">
+          <button id="btn-page-menu" type="button" aria-label="Display a menu for the current page" title="Display a menu for the current page" class="aqua-btn menu-btn">
+            <svg class="icon" viewBox="0 0 20 14" width="19" height="13" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M2.5 1.8h6.2l2.8 2.8v7.6h-9V1.8z" />
+              <path fill="none" stroke="currentColor" stroke-width="1.1" d="M8.5 1.8v3h3M4.5 6.8h5M4.5 9.1h5" />
+              <path fill="currentColor" d="M13.8 5.8h4.6L16.1 8.8z" />
+            </svg>
+          </button>
+          <button id="btn-settings-menu" type="button" aria-label="Display a menu of general Safari settings" title="Display a menu of general Safari settings" class="aqua-btn menu-btn">
+            <svg class="icon" viewBox="0 0 20 14" width="19" height="13" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M6.4 1.5h1.6l.3 1.4c.4.1.8.3 1.1.5l1.3-.7 1.1 1.1-.7 1.3c.2.3.4.7.5 1.1l1.4.3v1.6l-1.4.3c-.1.4-.3.8-.5 1.1l.7 1.3-1.1 1.1-1.3-.7c-.3.2-.7.4-1.1.5l-.3 1.4H6.4l-.3-1.4c-.4-.1-.8-.3-1.1-.5l-1.3.7-1.1-1.1.7-1.3c-.2-.3-.4-.7-.5-1.1l-1.4-.3V6.5l1.4-.3c.1-.4.3-.8.5-1.1l-.7-1.3 1.1-1.1 1.3.7c.3-.2.7-.4 1.1-.5l.3-1.4zm.8 3.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z" />
+              <path fill="currentColor" d="M14.2 5.8h4.6L16.5 8.8z" />
+            </svg>
+          </button>
+        </div>
       </div>
 
+      <!-- ==================== 3. 书签栏（快捷内置页入口与动态书签项） ==================== -->
       <div id="bookmarks-bar">
-        <a href="#" class="bookmark" data-url="https://www.apple.com/">Apple</a>
-        <a href="#" class="bookmark" data-url="https://www.yahoo.com/">Yahoo!</a>
-        <a href="#" class="bookmark" data-url="https://news.ycombinator.com/">News</a>
-        <a href="#" class="bookmark" data-url="https://www.reddit.com/r/popular/">Popular</a>
+        <button id="btn-top-sites" type="button" class="bookmark-util-btn" aria-label="Top Sites" title="Show Top Sites">
+          <svg class="icon" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="5.5" y="1.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="9.5" y="1.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="1.5" y="5.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="5.5" y="5.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="9.5" y="5.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="1.5" y="9.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="5.5" y="9.5" width="3" height="3" rx="0.5" fill="currentColor" />
+            <rect x="9.5" y="9.5" width="3" height="3" rx="0.5" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="btn-all-bookmarks" type="button" class="bookmark-util-btn" aria-label="Show All Bookmarks" title="Show All Bookmarks">
+          <svg class="icon" viewBox="0 0 16 14" width="14" height="13" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" d="M8 3.2C6.4 2.1 4.2 1.9 2 2.4v8.8c2.2-.5 4.4-.3 6 .8 1.6-1.1 3.8-1.3 6-.8V2.4c-2.2-.5-4.4-.3-6 .8zM8 3.2v8.8" />
+          </svg>
+        </button>
+        <span class="bookmarks-sep" aria-hidden="true"></span>
+        <!-- 书签链接与文件夹按钮由 renderer.js 动态填充 -->
+        <div id="bookmarks-items"></div>
       </div>
 
-      <div id="tabbar" role="tablist">
-        <div class="tab" role="tab" data-tab-id="" aria-selected="true">
-          <button class="tab-close" type="button" aria-label="Close tab">&#x2715;</button>
-          <span class="tab-favicon"></span>
-          <span class="tab-title">Apple</span>
-        </div>
-        <div class="tab" role="tab" data-tab-id="" aria-selected="false">
-          <button class="tab-close" type="button" aria-label="Close tab">&#x2715;</button>
-          <span class="tab-favicon"></span>
-          <span class="tab-title">Yahoo!</span>
-        </div>
-        
-        <button id="btn-new-tab" type="button" aria-label="New tab" class="tab-add-btn">&#x2B;</button>
+      <!-- ==================== 4. 标签栏（等宽标签页列表与新建按钮） ==================== -->
+      <div id="tabbar">
+        <!-- 标签页节点由 renderer.js 动态渲染，支持切换、中键关闭、右键菜单与拖拽排序 -->
+        <div id="tabs-strip" role="tablist"></div>
+        <button id="btn-new-tab" type="button" aria-label="New tab" title="New Tab (Ctrl+T)" class="tab-add-btn">
+          <svg class="icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M5.25 2h1.5v3.25H10v1.5H6.75V10h-1.5V6.75H2v-1.5h3.25V2z" />
+          </svg>
+        </button>
       </div>
+
+      <!-- ==================== 5. 页内查找条（默认隐藏，Ctrl+F 展开） ==================== -->
+      <div id="find-bar" class="is-hidden" role="region" aria-label="Find in page">
+        <span class="find-label">Find:</span>
+        <div class="capsule-wrapper find-capsule-wrapper">
+          <input
+            id="find-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Find in page"
+            placeholder="Find in page"
+          />
+        </div>
+        <span id="find-count" class="find-count" aria-live="polite"></span>
+        <div class="find-nav-group">
+          <button id="btn-find-prev" type="button" aria-label="Previous match" title="Previous Match (Shift+Enter)" class="aqua-btn find-nav-btn find-prev-btn">
+            <svg class="icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.5 7.5L6 4l3.5 3.5" />
+            </svg>
+          </button>
+          <button id="btn-find-next" type="button" aria-label="Next match" title="Next Match (Enter)" class="aqua-btn find-nav-btn find-next-btn">
+            <svg class="icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.5L6 8l3.5-3.5" />
+            </svg>
+          </button>
+        </div>
+        <button id="btn-find-close" type="button" aria-label="Close Find Bar" title="Close Find Bar (Esc)" class="aqua-btn find-close-btn">
+          <svg class="icon" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true" focusable="false">
+            <path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 3l6 6M9 3L3 9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 6. 底部状态栏（链接悬停预览与缩放重置） ==================== -->
+    <div id="status-bar">
+      <span id="status-text"></span>
+      <button id="status-zoom" type="button" class="status-zoom is-hidden" title="Click to reset zoom to 100%"></button>
     </div>
 
     <script src="js/renderer.js"></script>

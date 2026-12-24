@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Safari 5 内置页面加载失败错误页（safari://error）：展示网络/证书等失败原因并提供重试与返回入口 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Failed to open page</title>
+  <link rel="stylesheet" href="safari://assets/pages.css">
+</head>
+<body class="page-error">
+  <!-- 居中错误提示卡片：包含指南针图标、错误原因文案、技术详情徽章与操作按钮 -->
+  <main class="error-sheet" role="alert">
+    <svg class="error-compass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="32" cy="32" r="26"/>
+      <polygon points="42 22 36.5 36.5 22 42 27.5 27.5 42 22" fill="rgba(124, 137, 153, 0.16)"/>
+      <circle cx="32" cy="32" r="2.5" fill="currentColor"/>
+    </svg>
+    <h1>Safari Can&rsquo;t Open the Page</h1>
+    <p id="error-message" class="error-message">Safari can&rsquo;t open the requested page because the server could not be found or is not responding.</p>
+    <div id="error-details" class="error-details hidden"></div>
+    <div class="error-actions">
+      <button type="button" id="retry-btn" class="aqua-btn aqua-btn-primary">Try Again</button>
+      <button type="button" id="topsites-btn" class="aqua-btn">Back to Top Sites</button>
+    </div>
+  </main>
+
+  <!-- 引入内置页面公共桥接脚本与错误页交互逻辑 -->
+  <script src="safari://assets/common.js"></script>
+  <script src="safari://assets/error.js"></script>
+</body>
+</html>

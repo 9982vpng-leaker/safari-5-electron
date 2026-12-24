@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Safari 5 内置书签管理页（safari://bookmarks）：采用左侧集合导航 + 右侧表格的经典双栏布局 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmarks</title>
+  <link rel="stylesheet" href="safari://assets/pages.css">
+</head>
+<body class="page-bookmarks">
+  <!-- 顶部拉丝金属工具栏：实时搜索框、新增书签与新建文件夹开关按钮 -->
+  <header class="safari-topbar">
+    <div class="safari-topbar-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>Bookmarks</span>
+    </div>
+    <div class="safari-topbar-actions">
+      <div class="safari-search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+        </svg>
+        <input type="text" id="bm-search" class="safari-search-input" placeholder="Search Bookmarks" aria-label="Search Bookmarks">
+        <button type="button" id="bm-search-clear" class="safari-search-clear" title="Clear search" aria-label="Clear search">&times;</button>
+      </div>
+      <button type="button" id="toggle-add-bookmark" class="aqua-btn aqua-btn-primary">+ Bookmark</button>
+      <button type="button" id="toggle-add-folder" class="aqua-btn">+ Folder</button>
+    </div>
+  </header>
+
+  <!-- 无痕浏览提示横幅（非无痕窗口下默认保持隐藏） -->
+  <div id="private-banner" class="private-banner hidden">
+    <span class="private-pill">Private</span>
+    <span>Private Browsing is active. Bookmark changes are still saved to your browser library.</span>
+  </div>
+
+  <!-- 双栏主工作区：左侧集合/文件夹侧栏 + 右侧抽屉表单与书签数据表 -->
+  <div class="bookmarks-layout">
+    <!-- 左侧边栏：内置集合（全部书签 / 书签栏）与自定义文件夹导航 -->
+    <aside class="bookmarks-sidebar" aria-label="Bookmark Collections">
+      <div class="sidebar-section-label">Collections</div>
+      <div id="sidebar-collections"></div>
+      <div class="sidebar-section-label" style="margin-top: 12px;">Folders</div>
+      <div id="sidebar-folders"></div>
+    </aside>
+
+    <!-- 右侧主内容区：可折叠的新增书签/新建文件夹表单抽屉与书签列表容器 -->
+    <section class="bookmarks-main">
+      <!-- 新增书签抽屉表单 -->
+      <form id="add-bookmark-drawer" class="bookmarks-drawer hidden">
+        <input type="text" name="title" class="safari-input" placeholder="Title (e.g. Apple)" style="flex: 1; min-width: 150px;">
+        <input type="text" name="url" class="safari-input" placeholder="Address (e.g. https://apple.com)" style="flex: 1.5; min-width: 210px;" required>
+        <select name="folderId" id="add-bm-folder" class="safari-select" aria-label="Destination Folder"></select>
+        <label><input type="checkbox" name="bar" checked> Bookmarks Bar</label>
+        <button type="submit" class="aqua-btn aqua-btn-primary">Add</button>
+        <button type="button" id="cancel-add-bookmark" class="aqua-btn">Cancel</button>
+      </form>
+
+      <!-- 新建文件夹抽屉表单 -->
+      <form id="add-folder-drawer" class="bookmarks-drawer hidden">
+        <input type="text" name="title" class="safari-input" placeholder="New Folder Name" style="flex: 1; max-width: 280px;" required>
+        <label><input type="checkbox" name="bar" checked> Show on Bookmarks Bar</label>
+        <button type="submit" class="aqua-btn aqua-btn-primary">Create Folder</button>
+        <button type="button" id="cancel-add-folder" class="aqua-btn">Cancel</button>
+      </form>
+
+      <!-- 书签表格动态挂载点 -->
+      <div id="bookmarks-list-wrap" class="bookmarks-list-wrap"></div>
+    </section>
+  </div>
+
+  <!-- 引入内置页面公共脚本与书签管理交互脚本 -->
+  <script src="safari://assets/common.js"></script>
+  <script src="safari://assets/bookmarks.js"></script>
+</body>
+</html>

@@ -1,7 +1,13 @@
 <!DOCTYPE html>
+<!--
+  Omnibox 地址栏自动补全下拉浮层页面
+  作为独立的透明顶层视图悬浮于网页 WebContentsView 之上，避免下拉列表被内容视口裁剪；
+  通过 preload 暴露的 window.omniboxBridge 接收主进程下发的建议列表并回传悬停/点击事件。
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- 严格 CSP：浮层仅使用本地脚本、样式与内联 SVG/Data URL，不发起外部网络请求 -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
@@ -10,6 +16,7 @@
     <link rel="stylesheet" href="css/omnibox.css" />
   </head>
   <body>
+    <!-- 自动补全建议列表容器（由 omnibox.js 动态维护 option 子项） -->
     <ul id="suggestions" role="listbox"></ul>
     <script src="js/omnibox.js"></script>
   </body>

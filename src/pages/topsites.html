@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Safari 5 内置 Top Sites 页面（safari://topsites）：复刻经典 3D 弧形暗色反光常用网站墙 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Sites</title>
+  <link rel="stylesheet" href="safari://assets/pages.css">
+</head>
+<body class="page-topsites">
+  <!-- 无痕浏览提示横幅（非无痕窗口下默认保持隐藏） -->
+  <div id="private-banner" class="private-banner hidden">
+    <span class="private-pill">Private</span>
+    <span>Private Browsing is enabled. Sites you visit in this window will not be added to History or Top Sites.</span>
+  </div>
+
+  <!-- 主舞台区域：顶部标题提示条、编辑工具栏与 3D 透视网站网格墙 -->
+  <main class="topsites-stage">
+    <div class="topsites-header-strip">
+      <div class="topsites-heading">Top Sites</div>
+      <div id="topsites-status" class="topsites-hint">Click a site to open &middot; Ctrl+Click or Middle-Click for new tab</div>
+    </div>
+
+    <!-- 编辑模式横幅：支持手动添加并固定站点，或一键重置默认 Top Sites -->
+    <section id="edit-banner" class="topsites-edit-banner hidden" aria-label="Edit Top Sites">
+      <form id="add-site-form" class="topsites-add-form">
+        <input type="text" name="url" class="safari-input" placeholder="Add website URL (e.g. apple.com)" required>
+        <input type="text" name="title" class="safari-input" placeholder="Title (optional)">
+        <button type="submit" class="aqua-btn aqua-btn-primary">Add &amp; Pin Site</button>
+      </form>
+      <button type="button" id="reset-btn" class="aqua-btn aqua-btn-dark">Reset Top Sites</button>
+    </section>
+
+    <!-- 3D 透视容器与网站卡片网格（由 topsites.js 动态生成并注入偏转角 CSS 变量） -->
+    <div class="topsites-wall-perspective">
+      <div id="topsites-grid" class="topsites-grid grid-12" role="list" aria-label="Top Sites Wall"></div>
+    </div>
+  </main>
+
+  <!-- 底部暗色玻璃控制栏：编辑模式切换、6/12/24 网格密度分段按钮及内置页面快捷入口 -->
+  <footer class="topsites-footer-bar">
+    <div class="topsites-footer-group">
+      <button type="button" id="edit-toggle-btn" class="aqua-btn aqua-btn-dark">Edit</button>
+      <div class="segmented-group" role="group" aria-label="Top Sites grid size">
+        <button type="button" class="aqua-btn aqua-btn-dark" data-grid="6" title="6 Sites (Large)">Large (6)</button>
+        <button type="button" class="aqua-btn aqua-btn-dark" data-grid="12" title="12 Sites (Medium)">Medium (12)</button>
+        <button type="button" class="aqua-btn aqua-btn-dark" data-grid="24" title="24 Sites (Small)">Small (24)</button>
+      </div>
+    </div>
+    <div class="topsites-footer-group">
+      <button type="button" class="aqua-btn aqua-btn-dark" data-nav="safari://bookmarks">Bookmarks</button>
+      <button type="button" class="aqua-btn aqua-btn-dark" data-nav="safari://history">History</button>
+      <button type="button" class="aqua-btn aqua-btn-dark" data-nav="safari://downloads">Downloads</button>
+      <button type="button" class="aqua-btn aqua-btn-dark" data-nav="safari://settings">Preferences</button>
+    </div>
+  </footer>
+
+  <!-- 引入内置页面公共脚本与 Top Sites 渲染交互脚本 -->
+  <script src="safari://assets/common.js"></script>
+  <script src="safari://assets/topsites.js"></script>
+</body>
+</html>

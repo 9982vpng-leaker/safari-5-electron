@@ -1,0 +1,1532 @@
+/* ======================================================================
+   Safari 5.1.7 内置页面公共样式表（供所有 safari:// 页面共享）
+   分区概览：基础变量与重置 -> 公共组件（拉丝金属顶栏 / Aqua 按钮 / 表单 / 徽章）
+   -> 各内置页专属样式（Top Sites / 历史 / 书签 / 下载 / 偏好设置 / 错误页）-> 响应式断点
+   ====================================================================== */
+/* Shared Safari 5.1.7 Built-in Pages Stylesheet */
+
+/* 全局视觉变量：经典 Lucida Grande 字体栈、拉丝金属灰阶、Aqua 蓝与列表配色 */
+:root {
+  --font-safari: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", "Geneva", "Segoe UI", system-ui, sans-serif;
+  --metal-top: #d8d8d8;
+  --metal-mid: #b8b8b8;
+  --metal-bot: #9d9d9d;
+  --metal-border: #6c6c6c;
+  --aqua-blue: #3b82d6;
+  --aqua-blue-top: #6cb3fa;
+  --aqua-blue-bot: #2166c4;
+  --aqua-focus: rgba(77, 144, 254, 0.8);
+  --sidebar-bg: #dde4ec;
+  --sidebar-border: #b4bcc6;
+  --row-alt: #f4f7fb;
+  --row-border: #e5e8ec;
+  --text-primary: #1f1f1f;
+  --text-secondary: #5c636b;
+  --text-muted: #7e8690;
+  --danger-red: #c93b3b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: var(--font-safari);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: #ececec;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* --- 顶部拉丝金属工具栏（复刻 Safari 5 经典金属质感与粘性吸顶布局） --- */
+/* --- Brushed Metal Header Bar (Safari 5 Chrome Heritage) --- */
+
+.safari-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 18px;
+  background-color: #bcbcbc;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.1) 48%, rgba(0, 0, 0, 0.08)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 1px, rgba(0, 0, 0, 0.04) 1px 2px, transparent 2px 4px);
+  border-bottom: 1px solid var(--metal-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.safari-topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #262626;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+}
+
+.safari-topbar-title svg {
+  width: 18px;
+  height: 18px;
+  color: #3f4852;
+  flex-shrink: 0;
+}
+
+.safari-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- Aqua 风格按钮家族（标准灰、主操作蓝、危险红、小尺寸及 Top Sites 暗色玻璃态） --- */
+/* --- Aqua Buttons --- */
+
+.aqua-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1px solid #7d7d7d;
+  background: linear-gradient(to bottom, #fdfdfd 0%, #ededed 48%, #dedede 52%, #e8e8e8 100%);
+  color: #222;
+  font-size: 12px;
+  font-weight: 500;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 1px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.aqua-btn:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #ffffff 0%, #f3f3f3 48%, #e4e4e4 52%, #eeeeee 100%);
+  border-color: #666;
+}
+
+.aqua-btn:active:not(:disabled) {
+  background: linear-gradient(to bottom, #cbcbcb 0%, #dcdcdc 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.aqua-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.aqua-btn-primary {
+  border-color: #235aa6;
+  background: linear-gradient(to bottom, #72b9ff 0%, #4594ec 48%, #2d7cd8 52%, #4793e8 100%);
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.aqua-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #84c3ff 0%, #529ff2 48%, #3685df 52%, #559ff0 100%);
+  border-color: #1b4d93;
+}
+
+.aqua-btn-primary:active:not(:disabled) {
+  background: linear-gradient(to bottom, #2669bd 0%, #3880d4 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.aqua-btn-danger {
+  border-color: #9e3535;
+  background: linear-gradient(to bottom, #f07b7b 0%, #dc4f4f 48%, #c93737 52%, #d84b4b 100%);
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.aqua-btn-danger:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #f58c8c 0%, #e45c5c 48%, #d24040 52%, #e05656 100%);
+}
+
+.aqua-btn-sm {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.aqua-btn-dark {
+  border-color: #141414;
+  background: linear-gradient(to bottom, #595b5f 0%, #3d3f43 48%, #2e3034 52%, #3a3c40 100%);
+  color: #eceef2;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.aqua-btn-dark:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #696c72 0%, #4b4e54 48%, #3a3d42 52%, #474a50 100%);
+  color: #fff;
+}
+
+.aqua-btn-dark:active:not(:disabled),
+.aqua-btn-dark.is-active {
+  background: linear-gradient(to bottom, #24262a 0%, #32353a 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: #7cc0ff;
+}
+
+/* --- 输入框、下拉选择与胶囊搜索栏 --- */
+/* --- Inputs & Capsule Search --- */
+
+.safari-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.safari-search-wrap .search-icon {
+  position: absolute;
+  left: 9px;
+  width: 13px;
+  height: 13px;
+  color: #777;
+  pointer-events: none;
+}
+
+.safari-search-input {
+  width: 220px;
+  height: 24px;
+  padding: 0 24px 0 27px;
+  border-radius: 999px;
+  border: 1px solid #7f7f7f;
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.55);
+  outline: none;
+}
+
+.safari-search-input:focus {
+  border-color: #4d90fe;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 2px var(--aqua-focus);
+}
+
+.safari-search-clear {
+  position: absolute;
+  right: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: none;
+  background: #9aa0a6;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.safari-search-clear.visible {
+  display: inline-flex;
+}
+
+.safari-input,
+.safari-select {
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid #969696;
+  background: #fff;
+  color: #1c1c1c;
+  font-size: 12px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.6);
+  outline: none;
+}
+
+.safari-select {
+  background: linear-gradient(to bottom, #ffffff 0%, #f1f1f1 50%, #e5e5e5 52%, #efefef 100%);
+  padding-right: 22px;
+  cursor: pointer;
+}
+
+.safari-input:focus,
+.safari-select:focus {
+  border-color: #4d90fe;
+  box-shadow: 0 0 0 2px var(--aqua-focus);
+}
+
+/* --- 分段控制按钮组（如 Top Sites 底部 6 / 12 / 24 网格密度切换） --- */
+/* --- Segmented Control --- */
+
+.segmented-group {
+  display: inline-flex;
+}
+
+.segmented-group .aqua-btn,
+.segmented-group .aqua-btn-dark {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.segmented-group > :first-child {
+  border-radius: 4px 0 0 4px;
+  margin-left: 0;
+}
+
+.segmented-group > :last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* --- 状态徽章、无痕提示横幅、站点图标容器、空状态与行内提示条 --- */
+/* --- Badges, Private Banner, Empty States --- */
+
+.private-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  background: linear-gradient(to bottom, #3a3f4a, #2b2f38);
+  color: #e6ebf2;
+  border-bottom: 1px solid #1b1e24;
+  font-size: 12px;
+}
+
+.private-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #556178;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-badge.progressing {
+  background: #e1effe;
+  color: #1a56b0;
+  border-color: #a7ccf7;
+}
+
+.status-badge.paused {
+  background: #fef3c7;
+  color: #92540c;
+  border-color: #f3d078;
+}
+
+.status-badge.completed {
+  background: #e2f6e9;
+  color: #1f6b3d;
+  border-color: #9fd8b5;
+}
+
+.status-badge.interrupted,
+.status-badge.cancelled {
+  background: #fde8e8;
+  color: #9f2626;
+  border-color: #f3b1b1;
+}
+
+.favicon-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #6f7c8a;
+  overflow: hidden;
+}
+
+.favicon-box img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--text-secondary);
+}
+
+.empty-state h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #3a3f46;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.inline-notice {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #e5f1fd;
+  border: 1px solid #9ec4ef;
+  color: #1d4e89;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ======================================================================
+   TOP SITES 页面 — 复刻 Safari 5 标志性 3D 弧形暗色反光墙、缩略卡片与底部玻璃控制栏
+   ====================================================================== */
+/* ======================================================================
+   TOP SITES — Safari 5 Iconic 3D Curved Dark Reflective Wall
+   ====================================================================== */
+
+body.page-topsites {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 78% 58% at 50% 34%, #3c424b 0%, #1d2026 56%, #0c0d10 100%);
+  color: #eef1f5;
+  overflow-x: hidden;
+}
+
+.topsites-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 32px 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle curved ceiling spotlight & glossy floor reflection */
+.topsites-stage::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 920px;
+  height: 220px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.topsites-stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 28%, rgba(0, 0, 0, 0.55) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.topsites-header-strip {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  z-index: 2;
+}
+
+.topsites-heading {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(235, 240, 248, 0.72);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.topsites-edit-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1120px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: rgba(16, 18, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  z-index: 4;
+}
+
+.topsites-edit-banner .safari-input {
+  background: rgba(255, 255, 255, 0.95);
+  height: 26px;
+}
+
+.topsites-add-form {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 280px;
+  flex-wrap: wrap;
+}
+
+.topsites-add-form input[name="url"] {
+  flex: 1.4;
+  min-width: 180px;
+}
+
+.topsites-add-form input[name="title"] {
+  flex: 1;
+  min-width: 130px;
+}
+
+.topsites-wall-perspective {
+  width: 100%;
+  max-width: 1160px;
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+  z-index: 2;
+}
+
+.topsites-grid {
+  display: grid;
+  gap: 20px 18px;
+  transform-style: preserve-3d;
+  padding: 8px 10px 16px;
+}
+
+.topsites-grid.grid-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.topsites-grid.grid-12 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.topsites-grid.grid-24 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.topsite-slot {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z, 0px)) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.2s ease;
+}
+
+.topsite-slot:hover {
+  transform: translateZ(calc(var(--z, 0px) + 22px)) rotateY(calc(var(--ry, 0deg) * 0.4)) rotateX(0deg) scale(1.03);
+  z-index: 10;
+}
+
+.topsite-card {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #14171d;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.62),
+    0 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  position: relative;
+}
+
+.topsite-slot:hover .topsite-card {
+  border-color: rgba(130, 195, 255, 0.85);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.75),
+    0 0 18px rgba(85, 165, 255, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.topsite-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, var(--site-color, #3b5978) 0%, #151922 100%);
+}
+
+/* Glass sheen over thumbnail */
+.topsite-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0) 41%);
+  pointer-events: none;
+}
+
+/* Miniature simulated web page chrome inside each card */
+.topsite-mini-bar {
+  height: 14px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.topsite-mini-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.topsite-mini-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  gap: 6px;
+  position: relative;
+}
+
+.topsite-monogram {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.topsites-grid.grid-24 .topsite-monogram {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  border-radius: 7px;
+}
+
+.topsite-monogram img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+
+.topsite-domain-pill {
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.topsites-grid.grid-24 .topsite-domain-pill {
+  font-size: 9.5px;
+}
+
+.topsite-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: linear-gradient(to bottom, #24272d, #191b20);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.topsite-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ebeff5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topsites-grid.grid-24 .topsite-title {
+  font-size: 10.5px;
+}
+
+.topsite-pin-dot {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6ab7ff;
+  font-size: 11px;
+}
+
+/* Edit Mode Overlay Controls */
+.topsite-edit-controls {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.topsite-ctrl-btn {
+  pointer-events: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(18, 20, 24, 0.88);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.topsite-ctrl-btn:hover {
+  transform: scale(1.1);
+}
+
+.topsite-ctrl-btn.pin-btn.is-pinned {
+  background: linear-gradient(to bottom, #54a4ff, #236ed1);
+  border-color: #cde5ff;
+}
+
+.topsite-ctrl-btn.remove-btn:hover {
+  background: #c93434;
+}
+
+/* Bottom Dark Glass Control Dock */
+.topsites-footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(to bottom, rgba(46, 49, 55, 0.92), rgba(22, 24, 28, 0.96));
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.topsites-footer-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topsites-hint {
+  font-size: 11.5px;
+  color: rgba(220, 226, 236, 0.68);
+}
+
+/* ======================================================================
+   浏览历史页（HISTORY） — 按日期分组卡片、斑马纹条目行与访问次数徽章
+   ====================================================================== */
+/* ======================================================================
+   HISTORY PAGE
+   ====================================================================== */
+
+.page-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 22px 40px;
+}
+
+.history-group {
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid #c5c9ce;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+
+.history-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background: linear-gradient(to bottom, #f4f6f9, #e3e7ed);
+  border-bottom: 1px solid #cdd2d9;
+  font-size: 12px;
+  font-weight: 700;
+  color: #364150;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.history-group-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64707f;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--row-border);
+  transition: background 0.1s ease;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-row:nth-child(even) {
+  background: var(--row-alt);
+}
+
+.history-row:hover {
+  background: #e6f0fc;
+}
+
+.history-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.history-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2933;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-url {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-time {
+  font-size: 11.5px;
+  color: #6c747e;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.history-visits {
+  font-size: 10.5px;
+  color: #5b6978;
+  background: #e9eef5;
+  border: 1px solid #d2dbe6;
+  border-radius: 999px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* ======================================================================
+   书签管理页（BOOKMARKS） — 左侧蓝灰集合侧栏 + 右侧折叠抽屉与粘性表头双栏视图
+   ====================================================================== */
+/* ======================================================================
+   BOOKMARKS MANAGER — Classic Safari 5 Split View
+   ====================================================================== */
+
+body.page-bookmarks {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bookmarks-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: #fff;
+}
+
+.bookmarks-sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.sidebar-section-label {
+  padding: 4px 14px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5c6a7a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: #202a36;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-item:hover {
+  background: rgba(59, 130, 214, 0.12);
+}
+
+.sidebar-item.active {
+  background: linear-gradient(to bottom, #6aa7ea, #3576c7);
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-item-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-count {
+  font-size: 10.5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  color: #465363;
+  flex-shrink: 0;
+}
+
+.sidebar-item.active .sidebar-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+.bookmarks-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bookmarks-drawer {
+  padding: 12px 18px;
+  background: #f1f4f8;
+  border-bottom: 1px solid #c9d1db;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bookmarks-drawer label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #364150;
+}
+
+.bookmarks-list-wrap {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.bookmarks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bookmarks-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: left;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4c5662;
+  background: linear-gradient(to bottom, #f7f8fa, #e5e8ec);
+  border-bottom: 1px solid #c5cbd3;
+}
+
+.bookmarks-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--row-border);
+  vertical-align: middle;
+}
+
+.bookmarks-table tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+
+.bookmarks-table tbody tr:hover {
+  background: #e6f0fc;
+}
+
+.bm-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #1f2933;
+  cursor: pointer;
+}
+
+.bm-url-cell {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.bm-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  background: #e3edf8;
+  color: #2f5e94;
+  border: 1px solid #bfd4ec;
+}
+
+.bm-edit-row td {
+  background: #eaf3fd !important;
+}
+
+.bm-edit-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ======================================================================
+   下载管理页（DOWNLOADS） — 任务卡片列表、扩展名图标及确定态/不确定态进度条动画
+   ====================================================================== */
+/* ======================================================================
+   DOWNLOADS PAGE
+   ====================================================================== */
+
+.downloads-card {
+  background: #fff;
+  border: 1px solid #c5c9ce;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.download-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--row-border);
+}
+
+.download-row:last-child {
+  border-bottom: none;
+}
+
+.download-row:nth-child(even) {
+  background: var(--row-alt);
+}
+
+.download-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #f7fafd, #dce6f2);
+  border: 1px solid #b5c6da;
+  color: #3567a2;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.download-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.download-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.download-filename {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1c242d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.download-progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #e2e6eb;
+  border: 1px solid #c2c8d0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  margin: 5px 0;
+}
+
+.download-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #7ec2ff 0%, #3a8ee6 50%, #2674cb 52%, #4899ed 100%);
+  transition: width 0.2s ease;
+}
+
+.download-progress-fill.indeterminate {
+  width: 40% !important;
+  animation: safariIndeterminate 1.25s infinite linear;
+}
+
+@keyframes safariIndeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+.download-sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.download-url {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 420px;
+}
+
+.download-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ======================================================================
+   偏好设置页（PREFERENCES / SETTINGS） — 模拟 macOS 多标签偏好窗体、表单网格与关于版本表
+   ====================================================================== */
+/* ======================================================================
+   PREFERENCES / SETTINGS — Safari 5 Tabbed Preferences Sheet
+   ====================================================================== */
+
+body.page-settings {
+  background: #dcdcdc;
+  padding: 28px 18px 40px;
+}
+
+.prefs-window {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #efefef;
+  border: 1px solid #8a8a8a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.prefs-titlebar {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #e6e6e6, #c8c8c8);
+  border-bottom: 1px solid #a2a2a2;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b2b2b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.prefs-tabs {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(to bottom, #d4d4d4, #b6b6b6);
+  border-bottom: 1px solid #7e7e7e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.prefs-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 92px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #2c2c2c;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+}
+
+.prefs-tab:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.prefs-tab.active {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.08));
+  border-color: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  color: #111;
+}
+
+.prefs-tab svg {
+  width: 24px;
+  height: 24px;
+  color: #36475c;
+}
+
+.prefs-body {
+  padding: 24px 28px 28px;
+  background: #f2f2f2;
+}
+
+.prefs-pane {
+  display: none;
+}
+
+.prefs-pane.active {
+  display: block;
+}
+
+.prefs-form-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px 16px;
+  align-items: center;
+}
+
+.prefs-label {
+  text-align: right;
+  font-weight: 600;
+  color: #333;
+}
+
+.prefs-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prefs-field .safari-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.prefs-field .safari-select {
+  min-width: 220px;
+}
+
+.prefs-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: #d5d5d5;
+  margin: 4px 0;
+}
+
+.prefs-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #222;
+}
+
+.prefs-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.prefs-card h3 {
+  font-size: 13.5px;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.prefs-card p {
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 18px;
+}
+
+.about-icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+}
+
+.about-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2429;
+}
+
+.about-version {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.versions-table {
+  width: 100%;
+  max-width: 440px;
+  margin: 14px auto 0;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.versions-table th,
+.versions-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e4e7ec;
+  font-size: 12px;
+}
+
+.versions-table tr:last-child th,
+.versions-table tr:last-child td {
+  border-bottom: none;
+}
+
+.versions-table th {
+  text-align: left;
+  color: var(--text-secondary);
+  font-weight: 600;
+  background: #f8f9fb;
+  width: 45%;
+}
+
+.versions-table td {
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  color: #1f2933;
+}
+
+/* ======================================================================
+   页面加载失败错误页（ERROR） — 居中提示卡片、指南针图标与等宽技术错误详情
+   ====================================================================== */
+/* ======================================================================
+   ERROR PAGE — Safari Can't Open the Page
+   ====================================================================== */
+
+body.page-error {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 25%, #f5f6f8 0%, #dfe3e8 100%);
+}
+
+.error-sheet {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border: 1px solid #b8bfc8;
+  border-radius: 8px;
+  padding: 32px 34px 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+
+.error-compass {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  color: #7c8999;
+}
+
+.error-sheet h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2b3138;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  font-size: 13px;
+  color: #505863;
+  line-height: 1.55;
+  word-break: break-word;
+  margin-bottom: 14px;
+}
+
+.error-details {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #f3f5f8;
+  border: 1px solid #dce1e8;
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 11.5px;
+  color: #606a76;
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* --- 窄屏响应式适配（<= 780px）：收缩 Top Sites 网格列数、单列化偏好表单并收窄书签侧栏 --- */
+@media (max-width: 780px) {
+  .topsites-grid.grid-12 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .topsites-grid.grid-24 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .prefs-form-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .prefs-label {
+    text-align: left;
+    margin-top: 8px;
+  }
+  .bookmarks-sidebar {
+    width: 175px;
+  }
+}

@@ -1,6 +1,17 @@
+/*
+ * Omnibox 地址栏下拉建议浮层样式表
+ *
+ * 视觉技巧说明：
+ * 1. 浮层宿主页（html/body）背景保持全透明，列表容器左右通过 --pad 预留空白边距，
+ *    使 box-shadow 投影能在透明窗口边界内完整渲染而不被裁剪。
+ * 2. 选中态采用经典 Safari 5 Aqua 蓝色纵向渐变并配暗色文字内阴影，提升高对比可读性。
+ */
+
+/* --- 布局尺寸变量与基础重置 --- */
+
 :root {
-  --pad: 12px;
-  --row: 28px;
+  --pad: 12px; /* 左右投影留白，由主进程下发 pad 参数动态覆盖 */
+  --row: 28px; /* 单条建议固定行高，需与主进程计算浮层窗口高度时的行高保持一致 */
 }
 
 * {
@@ -9,27 +20,32 @@
   box-sizing: border-box;
 }
 
+/* 透明画布 + 禁止文本选中，避免快速滑动/点击建议项时出现蓝底选区 */
 html,
 body {
   background: transparent;
-  font-family: 'Lucida Sans Unicode', 'Lucida Grande', 'Segoe UI', sans-serif;
+  font-family: "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", Tahoma, sans-serif;
   font-size: 12px;
   -webkit-user-select: none;
   user-select: none;
   overflow: hidden;
 }
 
+/* --- 下拉建议面板容器 --- */
+
 #suggestions {
   list-style: none;
   margin: 0 var(--pad);
-  background: #ffffff;
-  border: 1px solid #9a9a9a;
-  border-top: none;
-  border-radius: 0 0 5px 5px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #8a8a8a;
+  border-top: 1px solid #b5b5b5;
+  border-radius: 0 0 6px 6px;
   padding: 4px 0;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
   overflow: hidden;
 }
+
+/* --- 单条建议行与类型语义图标色 --- */
 
 .suggestion {
   display: flex;
@@ -45,34 +61,71 @@ body {
 .suggestion .s-icon {
   flex: none;
   width: 16px;
-  text-align: center;
-  color: #8a8a8a;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6d737d;
 }
 
+.suggestion .s-icon svg {
+  display: block;
+}
+
+/* 不同建议来源的类型区分色：书签（琥珀金）、内部页（Safari 蓝）、搜索（钢蓝）、历史（中性灰）、直达 URL（森绿） */
+.suggestion.type-bookmark .s-icon {
+  color: #c88a1e;
+}
+
+.suggestion.type-internal .s-icon {
+  color: #2c6db8;
+}
+
+.suggestion.type-search .s-icon {
+  color: #5475a6;
+}
+
+.suggestion.type-history .s-icon {
+  color: #6f7782;
+}
+
+.suggestion.type-url .s-icon {
+  color: #3d7d52;
+}
+
+/* --- 标题与副标题单行省略布局 --- */
+
+/* 标题最多占 52% 宽度，确保右侧 URL / 副标题总有展示空间 */
 .suggestion .s-title {
-  flex: none;
-  max-width: 46%;
+  flex: 0 1 auto;
+  max-width: 52%;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-weight: 500;
 }
 
 .suggestion .s-sub {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #6f6f9a;
+  font-size: 11px;
+  color: #5f6f8a;
 }
 
+/* --- 键盘/鼠标选中态与悬停态 --- */
+
 .suggestion.is-selected {
-  background: linear-gradient(to bottom, #4a8bf0, #2f6fd8);
+  background: linear-gradient(to bottom, #5496f5 0%, #2c6fd6 100%);
   color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
 }
 
 .suggestion.is-selected .s-icon,
 .suggestion.is-selected .s-sub {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .suggestion:hover:not(.is-selected) {
-  background: #e8eef8;
+  background: #e9f0fb;
 }

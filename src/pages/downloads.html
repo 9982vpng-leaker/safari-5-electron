@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Safari 5 内置下载管理页（safari://downloads）：展示下载任务进度、状态及打开/定位/清理操作 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads</title>
+  <link rel="stylesheet" href="safari://assets/pages.css">
+</head>
+<body class="page-downloads">
+  <!-- 顶部拉丝金属工具栏：页面标题、下载数量摘要与“清理已完成”按钮 -->
+  <header class="safari-topbar">
+    <div class="safari-topbar-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Downloads</span>
+    </div>
+    <div class="safari-topbar-actions">
+      <span id="downloads-summary" style="font-size: 11.5px; color: #3a3f46; text-shadow: 0 1px 0 rgba(255,255,255,0.6);"></span>
+      <button type="button" id="clear-downloads-btn" class="aqua-btn">Clear Finished</button>
+    </div>
+  </header>
+
+  <!-- 无痕浏览提示横幅（非无痕窗口下默认保持隐藏） -->
+  <div id="private-banner" class="private-banner hidden">
+    <span class="private-pill">Private</span>
+    <span>Files downloaded in a Private Browsing window are not added to the persistent Downloads list.</span>
+  </div>
+
+  <!-- 下载任务列表主容器（由 downloads.js 动态填充） -->
+  <main class="page-shell">
+    <div id="downloads-container"></div>
+  </main>
+
+  <!-- 引入内置页面公共脚本与下载页交互逻辑 -->
+  <script src="safari://assets/common.js"></script>
+  <script src="safari://assets/downloads.js"></script>
+</body>
+</html>

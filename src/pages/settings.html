@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Safari 5 内置偏好设置页（safari://settings）：复刻 macOS 经典多分页偏好设置窗口 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preferences</title>
+  <link rel="stylesheet" href="safari://assets/pages.css">
+</head>
+<body class="page-settings">
+  <!-- 居中偏好设置窗口容器：模拟经典 Safari 标题栏、图标标签栏与面板主体 -->
+  <div class="prefs-window" role="region" aria-label="Safari Preferences">
+    <div class="prefs-titlebar" id="prefs-window-title">General</div>
+
+    <!-- 无痕浏览提示横幅（非无痕窗口下默认保持隐藏） -->
+    <div id="private-banner" class="private-banner hidden">
+      <span class="private-pill">Private</span>
+      <span>Private Browsing is active. Preference changes apply across Safari windows.</span>
+    </div>
+
+    <!-- 顶部图标分页导航栏：在 General / Appearance / Privacy / About 四个面板间切换 -->
+    <nav class="prefs-tabs" role="tablist" aria-label="Preferences Sections">
+      <button type="button" class="prefs-tab active" role="tab" aria-selected="true" data-tab="general">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>General</span>
+      </button>
+      <button type="button" class="prefs-tab" role="tab" aria-selected="false" data-tab="appearance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="20" x2="9" y2="9"/>
+        </svg>
+        <span>Appearance</span>
+      </button>
+      <button type="button" class="prefs-tab" role="tab" aria-selected="false" data-tab="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Privacy</span>
+      </button>
+      <button type="button" class="prefs-tab" role="tab" aria-selected="false" data-tab="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <span>About</span>
+      </button>
+    </nav>
+
+    <!-- 偏好设置面板主体容器：四个面板通过 .active 类控制显隐 -->
+    <main class="prefs-body">
+      <!-- 常规设置面板：默认搜索引擎、新窗口/新标签页打开内容、主页与会话恢复 -->
+      <!-- GENERAL PANE -->
+      <section class="prefs-pane active" id="pane-general" role="tabpanel">
+        <div class="prefs-form-grid">
+          <label class="prefs-label" for="pref-search-engine">Default search engine:</label>
+          <div class="prefs-field">
+            <select id="pref-search-engine" class="safari-select"></select>
+          </div>
+
+          <label class="prefs-label" for="pref-new-window">New windows open with:</label>
+          <div class="prefs-field">
+            <select id="pref-new-window" class="safari-select">
+              <option value="topsites">Top Sites</option>
+              <option value="homepage">Homepage</option>
+              <option value="blank">Empty Page</option>
+            </select>
+          </div>
+
+          <label class="prefs-label" for="pref-new-tab">New tabs open with:</label>
+          <div class="prefs-field">
+            <select id="pref-new-tab" class="safari-select">
+              <option value="topsites">Top Sites</option>
+              <option value="homepage">Homepage</option>
+              <option value="blank">Empty Page</option>
+            </select>
+          </div>
+
+          <label class="prefs-label" for="pref-homepage">Homepage:</label>
+          <form id="homepage-form" class="prefs-field">
+            <input type="text" id="pref-homepage" class="safari-input" placeholder="safari://topsites or https://www.apple.com/">
+            <button type="submit" class="aqua-btn aqua-btn-primary">Save</button>
+            <button type="button" id="homepage-default-btn" class="aqua-btn">Use Top Sites</button>
+          </form>
+
+          <div class="prefs-divider"></div>
+
+          <span class="prefs-label">Startup:</span>
+          <div class="prefs-field">
+            <label class="prefs-check-row">
+              <input type="checkbox" id="pref-restore-session">
+              <span>Reopen all windows and tabs from last session</span>
+            </label>
+          </div>
+        </div>
+        <div id="general-notice" class="inline-notice hidden" style="margin-top: 16px;"></div>
+      </section>
+
+      <!-- 外观设置面板：书签栏/状态栏显示开关及 Top Sites 网格密度 -->
+      <!-- APPEARANCE PANE -->
+      <section class="prefs-pane" id="pane-appearance" role="tabpanel">
+        <div class="prefs-form-grid">
+          <span class="prefs-label">Toolbars:</span>
+          <div class="prefs-field" style="flex-direction: column; align-items: flex-start;">
+            <label class="prefs-check-row">
+              <input type="checkbox" id="pref-bookmarks-bar">
+              <span>Show Bookmarks Bar</span>
+            </label>
+            <label class="prefs-check-row">
+              <input type="checkbox" id="pref-status-bar">
+              <span>Show Status Bar</span>
+            </label>
+          </div>
+
+          <div class="prefs-divider"></div>
+
+          <label class="prefs-label" for="pref-topsites-grid">Top Sites shows:</label>
+          <div class="prefs-field">
+            <select id="pref-topsites-grid" class="safari-select">
+              <option value="6">6 Sites (Large)</option>
+              <option value="12">12 Sites (Medium)</option>
+              <option value="24">24 Sites (Small)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 隐私设置面板：新建无痕窗口与按时间范围清理浏览历史 -->
+      <!-- PRIVACY PANE -->
+      <section class="prefs-pane" id="pane-privacy" role="tabpanel">
+        <div class="prefs-card">
+          <h3>Private Browsing</h3>
+          <p>Open an isolated Private Browsing window. Sites you visit and files you download will not be saved to History, Top Sites, or persistent cookies.</p>
+          <button type="button" id="open-private-btn" class="aqua-btn aqua-btn-primary">New Private Window</button>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Clear Browsing History</h3>
+          <p>Remove visited page entries from Safari History for the selected time range.</p>
+          <div class="prefs-field">
+            <select id="privacy-clear-range" class="safari-select" aria-label="History Clear Range">
+              <option value="hour">Last Hour</option>
+              <option value="day">Today</option>
+              <option value="week">Past Week</option>
+              <option value="all">All History</option>
+            </select>
+            <button type="button" id="privacy-clear-btn" class="aqua-btn aqua-btn-danger">Clear History</button>
+          </div>
+          <div id="privacy-notice" class="inline-notice hidden" style="margin-top: 12px;"></div>
+        </div>
+      </section>
+
+      <!-- 关于面板：展示 Safari 5.1.7 复刻版本信息及 Electron / Chromium / Node.js 运行时版本 -->
+      <!-- ABOUT PANE -->
+      <section class="prefs-pane" id="pane-about" role="tabpanel">
+        <div class="about-hero">
+          <img src="safari://assets/icon.png" alt="Safari Compass Icon" class="about-icon" id="about-icon-img">
+          <div class="about-name">Safari</div>
+          <div class="about-version">Version 5.1.7 Recreation (Chromium / Electron)</div>
+        </div>
+
+        <table class="versions-table" aria-label="Runtime Versions">
+          <tbody>
+            <tr>
+              <th>Safari Interface</th>
+              <td>5.1.7 Classic</td>
+            </tr>
+            <tr>
+              <th>Electron</th>
+              <td id="ver-electron">—</td>
+            </tr>
+            <tr>
+              <th>Chromium</th>
+              <td id="ver-chrome">—</td>
+            </tr>
+            <tr>
+              <th>Node.js</th>
+              <td id="ver-node">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- 引入内置页面公共脚本与偏好设置分页同步脚本 -->
+  <script src="safari://assets/common.js"></script>
+  <script src="safari://assets/settings.js"></script>
+</body>
+</html>
